@@ -2,20 +2,18 @@
 
 Arthur Maltson’s professional profile and speaking archive. Hugo renders the site from Markdown without a separate JavaScript or CSS build tool.
 
-## Preview
+## Local development
 
 ```sh
 mise install
-mise exec -- hugo server
+mise run serve   # local preview
+mise run build   # production output in public/
+mise run test    # build checks and browser regression tests
 ```
 
 Open <http://localhost:1313/> and expand **Preview design** beneath the navigation. Fonts, palette and appearance can be changed independently. Choices are saved in this browser, not committed to the site. The picker is only included when running `hugo server`.
 
-To check the production build locally:
-
-```sh
-mise exec -- hugo --minify --panicOnWarning
-```
+Only the test task needs Node and Playwright; mise resolves Node 24 on demand, and the test task installs the locked test dependencies and Chromium. The suite builds into a temporary directory and uses a local preview server, with YouTube requests mocked so tests don’t depend on third-party playback. On Linux, Playwright may also require system packages; see its [browser setup instructions](https://playwright.dev/docs/browsers#install-system-dependencies).
 
 The generated `public/` directory isn’t tracked. The redesign branch does not deploy anywhere.
 

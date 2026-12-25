@@ -8,3 +8,10 @@ run = "hugo --minify --panicOnWarning --cleanDestinationDir"
 [tasks.serve]
 description = "Preview the site locally with the design picker"
 run = "hugo server"
+
+[tasks.test]
+description = "Check the Hugo output and run Chromium regression tests"
+run = [
+  "mise exec node@24 -- npm --prefix tests ci --no-audit --no-fund",
+  "mise exec node@24 -- npm --prefix tests test",
+]
