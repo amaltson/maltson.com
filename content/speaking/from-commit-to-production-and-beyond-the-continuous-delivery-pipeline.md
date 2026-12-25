@@ -4,4 +4,7 @@ description: "A walkthrough of how development, QA and operations can deliver so
 appearances:
   - slides: "https://speakerdeck.com/amaltson/from-commit-to-production-and-beyond-the-continuous-delivery-pipeline"
 ---
-A walkthrough of how development, QA and operations can deliver software regularly and keep it running once it’s in production.
+
+You’ve probably heard about continuous delivery, and you’ve probably heard of DevOps, but how are the two related? Throughout this talk you will learn what continuous delivery is and why your organization should strive to achieve it. You will then embark on a continuous delivery journey that will highlight the level of DevOps maturity an organization should be at to safely deliver to production on a regular basis and keep it running for the long term.
+
+This talk will give you some ideas of what a continuous delivery pipeline looks like and a workflow the dev, QA and ops groups may want to follow. Particular attention will be paid to the application life after deployment and ways of managing the complexity of an ever more distributed system.
