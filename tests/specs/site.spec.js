@@ -63,6 +63,22 @@ test('homepage loads an inline player only when a preview is activated', async (
   await checkNoOverflow(page);
 });
 
+test('desktop previews are wide and sit below the talk information', async ({ page }) => {
+  await mockYouTube(page);
+  await page.setViewportSize({ width: 1200, height: 900 });
+  for (const path of ['/', '/speaking/']) {
+    await page.goto(path);
+    const preview = page.getByRole('link', { name: /^Play Built With/ });
+    const row = page.locator('.talk').filter({ has: preview });
+    await expect(preview).toBeVisible();
+    const info = await row.locator('.meta').boundingBox();
+    const video = await preview.boundingBox();
+    expect(video.y).toBeGreaterThanOrEqual(info.y + info.height);
+    expect(video.width).toBeGreaterThan(480);
+    expect(video.width / video.height).toBeCloseTo(16 / 9, 2);
+  }
+});
+
 test('the archive keeps timed recordings and detail pages show alternate versions', async ({ page }) => {
   await mockYouTube(page);
   await page.goto('/speaking/');

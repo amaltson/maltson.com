@@ -142,18 +142,8 @@ a:hover { text-decoration-thickness: .14em; }
 }
 .video-play:is(:hover, :focus-visible) .video-play-icon { background: #b50000; }
 
-.talk > .video-preview { max-width: 25rem; margin-bottom: 0; }
+.talk > .video-preview { max-width: 34rem; margin-block: .85rem 0; }
 .recordings { display: grid; gap: 1.25rem; padding: 0; list-style: none; }
-
-@media (min-width: 40rem) {
-  .talk:has(> .video-preview) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
-    align-items: center;
-    gap: 1.25rem;
-  }
-  .talk > .video-preview { margin-block: 0; }
-}
 
 @media print {
   :root { color-scheme: light; }
