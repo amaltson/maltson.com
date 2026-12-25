@@ -7,9 +7,7 @@
     {{ end }}
     {{ with .page.Params.events }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
   </div>
-  {{ if not .featured }}
-    {{ with .page.Params.recordings }}
-      {{ partial "youtube-preview.html" (dict "title" $.page.Title "recording" (index . 0)) }}
-    {{ end }}
+  {{ with .page.Params.recordings }}
+    {{ partial "youtube-preview.html" (dict "title" $.page.Title "recording" (index . 0)) }}
   {{ end }}
 </li>
