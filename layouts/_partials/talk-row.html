@@ -1,8 +1,15 @@
 <li class="talk">
-  {{ if .featured }}
-    <h3 class="talk-title"><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
-  {{ else }}
-    <h2 class="talk-title"><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h2>
+  <div>
+    {{ if .featured }}
+      <h3 class="talk-title"><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
+    {{ else }}
+      <h2 class="talk-title"><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h2>
+    {{ end }}
+    {{ with .page.Params.events }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
+  </div>
+  {{ if not .featured }}
+    {{ with .page.Params.recordings }}
+      {{ partial "youtube-preview.html" (dict "title" $.page.Title "recording" (index . 0)) }}
+    {{ end }}
   {{ end }}
-  {{ with .page.Params.events }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
 </li>

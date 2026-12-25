@@ -46,5 +46,10 @@
     <span>{{ site.Title }} · Toronto, Canada</span>
     <a href="mailto:arthur@maltson.com">Get in touch</a>
   </footer>
+  {{ if eq .Section "speaking" }}
+    {{ with resources.Get "js/video-preview.js" | minify | fingerprint }}
+      <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+    {{ end }}
+  {{ end }}
 </body>
 </html>

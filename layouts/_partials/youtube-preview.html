@@ -1,0 +1,21 @@
+{{/* Render nothing for unsupported providers or malformed video IDs. */}}
+{{ $url := urls.Parse .recording.url }}
+{{ $id := "" }}
+{{ if in (slice "youtube.com" "www.youtube.com") $url.Hostname }}
+  {{ if eq $url.Path "/watch" }}{{ $id = $url.Query.Get "v" }}{{ end }}
+{{ else if eq $url.Hostname "youtu.be" }}
+  {{ $id = strings.TrimPrefix "/" $url.Path }}
+{{ end }}
+{{ if findRE `^[A-Za-z0-9_-]{11}$` $id }}
+  {{ $title := printf "%s — %s" .title .recording.label }}
+  {{ $embed := printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1&playsinline=1" $id }}
+  {{ with findRE `^\d+s?$` ($url.Query.Get "t") }}
+    {{ $embed = printf "%s&start=%s" $embed (strings.TrimSuffix "s" (index . 0)) }}
+  {{ end }}
+  <div class="video-preview">
+    <a class="video-play" href="{{ .recording.url }}" data-embed-url="{{ $embed }}" data-player-title="{{ $title }}" aria-label="Play {{ $title }}">
+      <img src="https://i.ytimg.com/vi/{{ $id }}/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="">
+      <span class="video-play-icon" aria-hidden="true">▶</span>
+    </a>
+  </div>
+{{ end }}
