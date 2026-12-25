@@ -1,0 +1,6 @@
+{{ if or .video .slides }}
+  <ul class="links">
+    {{ with .video }}<li><a href="{{ . }}">Watch recording</a></li>{{ end }}
+    {{ with .slides }}<li><a href="{{ . }}">View slides</a></li>{{ end }}
+  </ul>
+{{ end }}

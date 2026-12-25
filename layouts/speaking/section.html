@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <div class="lead">{{ .Content }}</div>
+  {{ $entries := slice }}
+  {{ range .RegularPages }}
+    {{ $page := . }}
+    {{ range .Params.appearances }}
+      {{ $entries = $entries | append (dict "year" (int (default 0 .year)) "appearance" . "page" $page) }}
+    {{ end }}
+  {{ end }}
+  {{ $years := sort (uniq (apply $entries "index" "." "year")) "value" "desc" }}
+  {{ range $years }}
+    <section class="archive-group">
+      <h2>{{ if . }}{{ . }}{{ else }}More talks{{ end }}</h2>
+      <ul class="talks">
+        {{ range where $entries "year" . }}{{ partial "talk-row.html" . }}{{ end }}
+      </ul>
+    </section>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,23 @@
+{{ define "main" }}
+  <article class="page">
+    <p class="eyebrow"><a href="{{ .CurrentSection.RelPermalink }}">← Speaking</a></p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    <section class="archive-group" aria-labelledby="appearances">
+      <h2 id="appearances">Appearances &amp; materials</h2>
+      <ul class="talks">
+        {{ range .Params.appearances }}
+          <li class="talk">
+            {{ with .event }}<h3>{{ . }}</h3>{{ end }}
+            {{ $meta := slice }}
+            {{ with .location }}{{ $meta = $meta | append . }}{{ end }}
+            {{ with .year }}{{ $meta = $meta | append (string .) }}{{ end }}
+            {{ with .format }}{{ $meta = $meta | append . }}{{ end }}
+            {{ with $meta }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
+            {{ partial "talk-links.html" . }}
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  </article>
+{{ end }}

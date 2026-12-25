@@ -1,0 +1,12 @@
+<li class="talk">
+  <h3><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
+  {{ with .appearance }}
+    {{ $meta := slice }}
+    {{ with .event }}{{ $meta = $meta | append . }}{{ end }}
+    {{ with .location }}{{ $meta = $meta | append . }}{{ end }}
+    {{ if $.showYear }}{{ with .year }}{{ $meta = $meta | append (string .) }}{{ end }}{{ end }}
+    {{ with .format }}{{ $meta = $meta | append . }}{{ end }}
+    {{ with $meta }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
+    {{ partial "talk-links.html" . }}
+  {{ end }}
+</li>

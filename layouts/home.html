@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <section class="intro">
+    <p class="eyebrow">Software engineering · Developer experience</p>
+    <h1>{{ .Title }}<span class="hello" aria-hidden="true">✦</span></h1>
+    <div class="lead">{{ .Content }}</div>
+    <ul class="links" aria-label="Find me online">
+      <li><a href="https://linkedin.com/in/amaltson">LinkedIn</a></li>
+      <li><a href="https://github.com/amaltson">GitHub</a></li>
+      <li><a href="mailto:arthur@maltson.com">Email</a></li>
+    </ul>
+  </section>
+  {{ with site.GetPage "/speaking" }}
+    {{ $featured := where .RegularPages "Params.featured" true }}
+    {{ if $featured }}
+      <section class="selected" aria-labelledby="selected-heading">
+        <h2 id="selected-heading">Selected talks</h2>
+        <ul class="talks">
+          {{ range sort $featured "Weight" }}
+            {{ partial "talk-row.html" (dict "page" . "appearance" (index .Params.appearances 0) "showYear" true) }}
+          {{ end }}
+        </ul>
+        <a class="more" href="{{ .RelPermalink }}">All talks <span aria-hidden="true">→</span></a>
+      </section>
+    {{ end }}
+  {{ end }}
+{{ end }}
