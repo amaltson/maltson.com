@@ -1,0 +1,8 @@
+{{ with .links }}
+  <section class="archive-group" aria-labelledby="{{ $.id }}">
+    <h2 id="{{ $.id }}">{{ $.title }}</h2>
+    <ul class="links">
+      {{ range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+    </ul>
+  </section>
+{{ end }}

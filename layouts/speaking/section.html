@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <div class="lead">{{ .Content }}</div>
+  {{ $bySlug := dict }}
+  {{ range .RegularPages }}
+    {{ $bySlug = merge $bySlug (dict (path.Base .Path) .) }}
+  {{ end }}
+  {{ $pinned := slice }}
+  <ul class="talks archive-group">
+    {{ range $slug := hugo.Data.speaking.order }}
+      {{ $page := index $bySlug $slug }}
+      {{ if in $pinned $slug }}
+        {{ errorf "Duplicate talk %q in data/speaking.json" $slug }}
+      {{ else if $page }}
+        {{ partial "talk-row.html" (dict "page" $page) }}
+        {{ $pinned = $pinned | append $slug }}
+      {{ else }}
+        {{ errorf "Unknown talk %q in data/speaking.json" $slug }}
+      {{ end }}
+    {{ end }}
+    {{ range .RegularPages.ByTitle }}
+      {{ if not (in $pinned (path.Base .Path)) }}
+        {{ partial "talk-row.html" (dict "page" .) }}
+      {{ end }}
+    {{ end }}
+  </ul>
+{{ end }}

@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <article class="page">
+    <p class="eyebrow"><a href="{{ .CurrentSection.RelPermalink }}">← Speaking</a></p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.events }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
+    {{ with .Params.recordings }}
+      <section class="archive-group" aria-labelledby="recordings">
+        <h2 id="recordings">Recordings</h2>
+        <ul class="recordings">
+          {{ range . }}
+            <li>
+              {{ partial "youtube-preview.html" (dict "title" $.Title "recording" .) }}
+              <a href="{{ .url }}">Watch externally: {{ .label }}</a>
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+    {{ with .Content }}
+      <section class="archive-group" aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <div class="prose">{{ . }}</div>
+      </section>
+    {{ end }}
+    {{ partial "talk-links.html" (dict "id" "slides" "title" "Slides" "links" .Params.slides) }}
+  </article>
+{{ end }}

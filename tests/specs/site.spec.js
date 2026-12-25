@@ -1,0 +1,123 @@
+import { expect, test } from '@playwright/test';
+
+const narrow = { width: 320, height: 800 };
+const thumbnail = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"/>';
+
+async function mockYouTube(page) {
+  await page.route('https://i.ytimg.com/**', route =>
+    route.fulfill({ contentType: 'image/svg+xml', body: thumbnail }));
+  await page.route('https://www.youtube-nocookie.com/**', route =>
+    route.fulfill({ contentType: 'text/html', body: '<p>Test player</p>' }));
+}
+
+async function checkNoOverflow(page) {
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+}
+
+test('design choices fit a narrow screen and carry across pages', async ({ page }) => {
+  await mockYouTube(page);
+  await page.setViewportSize(narrow);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await page.getByText('Preview design', { exact: true }).click();
+  await expect(page.getByLabel('Fonts', { exact: true })).toHaveValue('classic');
+  await expect(page.getByLabel('Palette', { exact: true })).toHaveValue('slate');
+  await expect(page.getByLabel('Appearance', { exact: true })).toHaveValue('dark');
+  await page.getByLabel('Appearance', { exact: true }).selectOption('system');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 247, 250)');
+
+  for (const fonts of ['editorial', 'system', 'classic']) {
+    await page.getByLabel('Fonts', { exact: true }).selectOption(fonts);
+    for (const palette of ['paper', 'slate', 'clay']) {
+      await page.getByLabel('Palette', { exact: true }).selectOption(palette);
+      for (const appearance of ['light', 'dark']) {
+        await page.getByLabel('Appearance', { exact: true }).selectOption(appearance);
+        await expect(page.locator('html')).toHaveAttribute('data-scheme', appearance);
+        await page.evaluate(async () => { await document.fonts.ready; });
+        await checkNoOverflow(page);
+      }
+    }
+  }
+
+  await page.getByRole('navigation').getByRole('link', { name: 'Speaking' }).click();
+  await expect(page.getByRole('heading', { name: 'Speaking', level: 1 })).toBeVisible();
+  await page.getByText('Preview design', { exact: true }).click();
+  await expect(page.getByLabel('Fonts', { exact: true })).toHaveValue('classic');
+  await expect(page.getByLabel('Palette', { exact: true })).toHaveValue('clay');
+  await expect(page.getByLabel('Appearance', { exact: true })).toHaveValue('dark');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  await expect(page.locator('h1')).toHaveCSS('font-family', /Source Serif 4/);
+  await checkNoOverflow(page);
+});
+
+test('homepage loads an inline player only when a preview is activated', async ({ page }) => {
+  await mockYouTube(page);
+  await page.setViewportSize(narrow);
+  await page.goto('/');
+  const featured = page.getByRole('region', { name: 'Selected talks' });
+  const preview = featured.getByRole('link', { name: /^Play Built With/ });
+  await expect(preview).toBeVisible();
+  await expect(featured.locator('.video-play img')).toHaveCount(2);
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await checkNoOverflow(page);
+
+  await preview.press('Enter');
+  const frame = featured.locator('iframe');
+  await expect(frame).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/EnHcoNZ9umY\?/);
+  await expect(frame.contentFrame().getByText('Test player')).toBeVisible();
+  await expect(frame).toBeFocused();
+  await checkNoOverflow(page);
+});
+
+test('desktop previews are wide and sit below the talk information', async ({ page }) => {
+  await mockYouTube(page);
+  await page.setViewportSize({ width: 1200, height: 900 });
+  for (const path of ['/', '/speaking/']) {
+    await page.goto(path);
+    const preview = page.getByRole('link', { name: /^Play Built With/ });
+    const row = page.locator('.talk').filter({ has: preview });
+    await expect(preview).toBeVisible();
+    const info = await row.locator('.meta').boundingBox();
+    const video = await preview.boundingBox();
+    expect(video.y).toBeGreaterThanOrEqual(info.y + info.height);
+    expect(video.width).toBeGreaterThan(480);
+    expect(video.width / video.height).toBeCloseTo(16 / 9, 2);
+  }
+});
+
+test('the archive keeps timed recordings and detail pages show alternate versions', async ({ page }) => {
+  await mockYouTube(page);
+  await page.goto('/speaking/');
+  await expect(page.getByRole('link', { name: /^Built With/, exact: false })).toHaveCount(1);
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await page.getByRole('link', { name: /^Play Chef, Test Kitchen/ }).click();
+  await expect(page.locator('iframe')).toHaveAttribute('src', /embed\/IEQUfo0eUiI\?.*&start=241/);
+
+  await page.getByRole('heading', { name: 'Test Driven Infrastructure', exact: true }).getByRole('link').click();
+  await expect(page.getByRole('heading', { name: 'Abstract' })).toBeVisible();
+  const recordings = page.getByRole('region', { name: 'Recordings' });
+  await expect(recordings.getByRole('link', { name: /^Play/ })).toHaveCount(2);
+  await expect(recordings.getByRole('link', { name: 'Watch externally: FullStack Toronto' }))
+    .toHaveAttribute('href', 'https://www.youtube.com/watch?v=ACyURqOeGxM');
+  await expect(page.getByRole('region', { name: 'Slides' }).getByRole('link')).toHaveCount(2);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the default design and external video links work without the picker', async ({ page }) => {
+    await mockYouTube(page);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    await expect(page.getByText('Preview design', { exact: true })).toBeHidden();
+    await expect(page.locator('h1')).toHaveCSS('font-family', /Source Serif 4/);
+    await expect(page.locator('body')).toHaveCSS('font-family', /^Inter,/);
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(22, 29, 41)');
+    await expect(page.locator('h1 .hello')).toHaveCSS('color', 'rgb(173, 196, 255)');
+    await expect(page.getByRole('link', { name: /^Play Built With/ }))
+      .toHaveAttribute('href', 'https://www.youtube.com/watch?v=EnHcoNZ9umY');
+    await page.goto('/speaking/containerized-workstations/');
+    await expect(page.getByRole('link', { name: 'Watch externally: DevOpsDays Toronto' }))
+      .toHaveAttribute('href', 'https://vimeo.com/107053077');
+  });
+});

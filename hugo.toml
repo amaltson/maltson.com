@@ -1,0 +1,4 @@
+baseURL = 'https://maltson.com/'
+title = 'Arthur Maltson'
+locale = 'en-CA'
+disableKinds = ['taxonomy', 'term', 'RSS']

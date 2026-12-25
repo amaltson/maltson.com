@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $title := site.Title }}
+  {{ if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
+  {{ $description := .Description | default .Summary | plainify }}
+  <title>{{ $title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with resources.Get "css/site.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ if hugo.IsServer }}
+    {{ with resources.Get "css/preview.css" }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+    {{ with resources.Get "js/preview.js" }}<script src="{{ .RelPermalink }}"></script>{{ end }}
+  {{ end }}
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  {{ with $description }}
+    <meta name="description" content="{{ . }}">
+    <meta property="og:description" content="{{ . }}">
+  {{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav aria-label="Main">
+      {{ $page := . }}
+      {{ range slice (dict "path" "/speaking" "text" "Speaking") (dict "path" "/about" "text" "About") }}
+        {{ $text := .text }}
+        {{ with site.GetPage .path }}
+          <a href="{{ .RelPermalink }}"{{ if eq $page . }} aria-current="page"{{ else if .IsAncestor $page }} aria-current="true"{{ end }}>{{ $text }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+  </header>
+  {{ if hugo.IsServer }}
+    <div class="wrap">{{ partial "design-picker.html" . }}</div>
+  {{ end }}
+  <main id="main" class="wrap" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer wrap">
+    <span>{{ site.Title }} · Toronto, Canada</span>
+    <a href="mailto:arthur@maltson.com">Get in touch</a>
+  </footer>
+  {{ if or .IsHome (eq .Section "speaking") }}
+    {{ with resources.Get "js/video-preview.js" | minify | fingerprint }}
+      <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+    {{ end }}
+  {{ end }}
+</body>
+</html>

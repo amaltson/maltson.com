@@ -1,2 +1,7 @@
-_site
-.sass-cache
+/public/
+/resources/_gen/
+.hugo_build.lock
+.DS_Store
+/tests/node_modules/
+/tests/playwright-report/
+/tests/test-results/

@@ -1,0 +1,63 @@
+@font-face {
+  font-family: Newsreader;
+  src: url('../fonts/newsreader.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  src: url('../fonts/public-sans.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root[data-fonts='editorial'] {
+  --display: Newsreader, Georgia, serif;
+  --body: 'Public Sans', system-ui, sans-serif;
+}
+
+:root[data-fonts='system'] {
+  --display: ui-serif, Georgia, serif;
+  --body: system-ui, sans-serif;
+}
+
+:root[data-palette='paper'] {
+  --surface: light-dark(#faf9f6, #191a1b);
+  --ink: light-dark(#222222, #e8e6e3);
+  --muted: light-dark(#595950, #b1b0a9);
+  --accent: light-dark(#245c52, #86c5b5);
+  --rule: light-dark(#dedbd2, #393c3a);
+  --wash: light-dark(#eaf0ea, #263630);
+}
+
+:root[data-palette='clay'] {
+  --surface: light-dark(#fcf5eb, #231b18);
+  --ink: light-dark(#342318, #f2e5dc);
+  --muted: light-dark(#685345, #c2aea0);
+  --accent: light-dark(#983a23, #f3aa90);
+  --rule: light-dark(#e7d7c9, #514139);
+  --wash: light-dark(#f5dfd3, #4a2c24);
+}
+
+:root[data-scheme='light'] { color-scheme: light; }
+:root[data-scheme='system'] { color-scheme: light dark; }
+
+.design-picker { margin-top: .65rem; font-size: .875rem; }
+.design-picker summary { width: fit-content; margin-inline-start: auto; cursor: pointer; color: var(--accent); }
+.design-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-top: .5rem;
+  padding: 1rem;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+}
+.design-controls > div { display: grid; gap: .25rem; min-width: 0; }
+.design-controls select { max-width: 100%; padding: .3rem; font: inherit; }
+
+@media print {
+  :root[data-scheme] { color-scheme: light; }
+}
