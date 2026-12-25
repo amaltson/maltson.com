@@ -11,7 +11,7 @@ mise run build   # production output in public/
 mise run test    # build checks and browser regression tests
 ```
 
-Open <http://localhost:1313/> and expand **Preview design** beneath the navigation. Fonts, palette and appearance can be changed independently. Choices are saved in this browser, not committed to the site. The picker is only included when running `hugo server`.
+The site uses Source Serif 4 and Inter with the cool slate and blue palette in dark mode. Open <http://localhost:1313/> and expand **Preview design** beneath the navigation to try alternatives. Preview choices are saved in this browser and do not change the production design. The picker is only included when running `hugo server`.
 
 Only the test task needs Node and Playwright; mise resolves Node 24 on demand, and the test task installs the locked test dependencies and Chromium. The suite builds into a temporary directory and uses a local preview server, with YouTube requests mocked so tests don’t depend on third-party playback. On Linux, Playwright may also require system packages; see its [browser setup instructions](https://playwright.dev/docs/browsers#install-system-dependencies).
 

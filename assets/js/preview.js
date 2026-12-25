@@ -1,9 +1,9 @@
 (() => {
   const key = 'maltson-design-preview';
   const choices = {
-    fonts: ['editorial', 'classic', 'system'],
-    palette: ['paper', 'slate', 'clay'],
-    scheme: ['system', 'light', 'dark'],
+    fonts: ['classic', 'editorial', 'system'],
+    palette: ['slate', 'paper', 'clay'],
+    scheme: ['dark', 'light', 'system'],
   };
   let saved;
   try {

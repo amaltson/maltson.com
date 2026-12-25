@@ -17,8 +17,14 @@ async function checkNoOverflow(page) {
 test('design choices fit a narrow screen and carry across pages', async ({ page }) => {
   await mockYouTube(page);
   await page.setViewportSize(narrow);
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   await page.getByText('Preview design', { exact: true }).click();
+  await expect(page.getByLabel('Fonts', { exact: true })).toHaveValue('classic');
+  await expect(page.getByLabel('Palette', { exact: true })).toHaveValue('slate');
+  await expect(page.getByLabel('Appearance', { exact: true })).toHaveValue('dark');
+  await page.getByLabel('Appearance', { exact: true }).selectOption('system');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 247, 250)');
 
   for (const fonts of ['editorial', 'system', 'classic']) {
     await page.getByLabel('Fonts', { exact: true }).selectOption(fonts);
@@ -99,10 +105,15 @@ test('the archive keeps timed recordings and detail pages show alternate version
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('thumbnails still link to YouTube and the picker stays hidden', async ({ page }) => {
+  test('the default design and external video links work without the picker', async ({ page }) => {
     await mockYouTube(page);
+    await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/');
     await expect(page.getByText('Preview design', { exact: true })).toBeHidden();
+    await expect(page.locator('h1')).toHaveCSS('font-family', /Source Serif 4/);
+    await expect(page.locator('body')).toHaveCSS('font-family', /^Inter,/);
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(22, 29, 41)');
+    await expect(page.locator('h1 .hello')).toHaveCSS('color', 'rgb(173, 196, 255)');
     await expect(page.getByRole('link', { name: /^Play Built With/ }))
       .toHaveAttribute('href', 'https://www.youtube.com/watch?v=EnHcoNZ9umY');
     await page.goto('/speaking/containerized-workstations/');
