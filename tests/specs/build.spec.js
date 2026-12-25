@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const recordings = {
   'built-with-why-developer-experience-matters': ['EnHcoNZ9umY', 'mLh6p7l2tDk'],
-  'cd-framework': ['k8RtfbBIk3c'],
+  'ci-cd-framework-innersource-story': ['k8RtfbBIk3c'],
   'deep-work': ['5qE5jC8UdNY'],
   'from-commit-to-production-and-beyond-the-continuous-delivery-pipeline': ['28HyNev82gQ', 'geaS61EdYtQ'],
   'test-driven-infrastructure': ['BuWOjuZC2wo', 'ACyURqOeGxM'],
