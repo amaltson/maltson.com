@@ -28,6 +28,8 @@ The generated `public/` directory isn’t tracked. The redesign branch does not 
 
 Edit the introduction in `content/_index.md` and the bio in `content/about.md`. In `content/speaking/`, keep one Markdown file per talk. List the conferences under `events` and keep confirmed `recordings` and `slides` as labelled URLs. The homepage’s selected talks and the speaking archive preview the first recording when it’s on YouTube; talk pages preview every YouTube recording. Players load when selected, and the original links still work without JavaScript. When one deck was used at multiple events, list it once. Put the full abstract in the Markdown body and keep the front matter `description` short for metadata. Set `featured: true` and a `weight` to select and order homepage talks.
 
+To reorder the Speaking page, move talk slugs up or down in `data/speaking.json`. The slug is the filename without `.md`. Talks not listed there still appear at the end, alphabetically by title. The homepage’s featured order is unaffected.
+
 Talk information came from Arthur’s recording links, the legacy site, [Speaker Deck](https://speakerdeck.com/amaltson), and public event pages.
 
 The previous Jekyll site was based on Elle Kasai’s [ResumeCards](https://github.com/ellekasai/resumecards).

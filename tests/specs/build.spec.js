@@ -40,6 +40,9 @@ test('each talk appears once in the archive and keeps its abstract and recording
     .filter(entry => entry.isDirectory()).map(entry => entry.name);
   expect(slugs).toEqual(expect.arrayContaining(Object.keys(recordings)));
   expect(archive).not.toMatch(/<h2[^>]*>20\d{2}<\//);
+  const { order } = JSON.parse(readFileSync(join(root, 'data', 'speaking.json'), 'utf8'));
+  const displayed = Array.from(archive.matchAll(/href=\/speaking\/([^/ >]+)\/(?=[ >])/g), match => match[1]);
+  expect(displayed.slice(0, order.length)).toEqual(order);
   for (const slug of slugs) {
     expect(archive.match(new RegExp(`href=/speaking/${slug}/(?=[ >])`, 'g'))).toHaveLength(1);
     expect(html('speaking', slug)).toContain('id=abstract>Abstract');
