@@ -1,2 +1,10 @@
 [tools]
 hugo = "0.173.0"
+
+[tasks.build]
+description = "Build the production site into public/"
+run = "hugo --minify --panicOnWarning --cleanDestinationDir"
+
+[tasks.serve]
+description = "Preview the site locally with the design picker"
+run = "hugo server"
