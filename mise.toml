@@ -13,5 +13,10 @@ run = "hugo server"
 description = "Check the Hugo output and run Chromium regression tests"
 run = [
   "mise exec node@24 -- npm --prefix tests ci --no-audit --no-fund",
+  '''
+  if [ "${INSTALL_PLAYWRIGHT_SYSTEM_DEPS:-}" = 1 ]; then
+    mise exec node@24 -- npm --prefix tests exec -- playwright install-deps chromium
+  fi
+  ''',
   "mise exec node@24 -- npm --prefix tests test",
 ]
