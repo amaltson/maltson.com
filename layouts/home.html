@@ -16,7 +16,7 @@
         <h2 id="selected-heading">Selected talks</h2>
         <ul class="talks">
           {{ range sort $featured "Weight" }}
-            {{ partial "talk-row.html" (dict "page" . "appearance" (index .Params.appearances 0) "showYear" true) }}
+            {{ partial "talk-row.html" (dict "page" . "featured" true) }}
           {{ end }}
         </ul>
         <a class="more" href="{{ .RelPermalink }}">All talks <span aria-hidden="true">→</span></a>

@@ -2,27 +2,14 @@
   <article class="page">
     <p class="eyebrow"><a href="{{ .CurrentSection.RelPermalink }}">← Speaking</a></p>
     <h1>{{ .Title }}</h1>
+    {{ with .Params.events }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
     {{ with .Content }}
       <section class="archive-group" aria-labelledby="abstract">
         <h2 id="abstract">Abstract</h2>
         <div class="prose">{{ . }}</div>
       </section>
     {{ end }}
-    <section class="archive-group" aria-labelledby="appearances">
-      <h2 id="appearances">Appearances &amp; materials</h2>
-      <ul class="talks">
-        {{ range .Params.appearances }}
-          <li class="talk">
-            {{ with .event }}<h3>{{ . }}</h3>{{ end }}
-            {{ $meta := slice }}
-            {{ with .location }}{{ $meta = $meta | append . }}{{ end }}
-            {{ with .year }}{{ $meta = $meta | append (string .) }}{{ end }}
-            {{ with .format }}{{ $meta = $meta | append . }}{{ end }}
-            {{ with $meta }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
-            {{ partial "talk-links.html" . }}
-          </li>
-        {{ end }}
-      </ul>
-    </section>
+    {{ partial "talk-links.html" (dict "id" "recordings" "title" "Recordings" "links" .Params.recordings) }}
+    {{ partial "talk-links.html" (dict "id" "slides" "title" "Slides" "links" .Params.slides) }}
   </article>
 {{ end }}

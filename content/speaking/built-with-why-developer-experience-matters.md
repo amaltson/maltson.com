@@ -3,17 +3,17 @@ title: "Built With ❤️ — Why Developer Experience Matters"
 description: "What would it take for the tools you use at work to feel as intuitive as your favourite open-source project? This talk follows the experience of building and using a tool, showing where small choices make a difference."
 featured: true
 weight: 1
-appearances:
-  - year: 2023
-    event: "GitHub Universe"
-    slides: "https://speakerdeck.com/amaltson/built-with-why-developer-experience-matters-github-universe-1a39a556-e01e-4f45-9884-85e6a388bfc1"
-  - year: 2019
-    event: "DevOpsDays Boston"
-    format: "Keynote"
-    slides: "https://speakerdeck.com/amaltson/built-with-why-developer-experience-matters"
-  - year: 2019
-    event: "Web Unleashed"
-    slides: "https://speakerdeck.com/amaltson/built-with-why-developer-experience-matters"
+events: [GitHub Universe, DevOpsDays Boston (keynote), Web Unleashed]
+recordings:
+  - label: GitHub Universe
+    url: https://www.youtube.com/watch?v=EnHcoNZ9umY
+  - label: DevOpsDays Boston keynote
+    url: https://www.youtube.com/watch?v=mLh6p7l2tDk
+slides:
+  - label: GitHub Universe
+    url: https://speakerdeck.com/amaltson/built-with-why-developer-experience-matters-github-universe-1a39a556-e01e-4f45-9884-85e6a388bfc1
+  - label: DevOpsDays Boston and Web Unleashed
+    url: https://speakerdeck.com/amaltson/built-with-why-developer-experience-matters
 ---
 
 One evening you’re browsing Twitter and you stumble on a really cool new Open Source tool. The README is intuitive, the installation is seamless and you’re up and running in no time. When using the tool, error messages are clear and how to fix the issues obvious. Before you know it, you’ve achieved what you wanted and you feel like a superstar! But the experience is very different the next day at work. You just spent a couple weeks fiddling to get a project running locally but now you have to jump through hoops to get the application built and deployed with that dreadful internal tool. Why can’t our day time experiences look like our weekend passion projects? It can!

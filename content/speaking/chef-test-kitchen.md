@@ -1,12 +1,13 @@
 ---
 title: "Chef, Test Kitchen, Docker, CI... Oh My!"
 description: "A practical look at testing infrastructure changes in isolation and running those tests in a continuous integration pipeline."
-appearances:
-  - year: 2015
-    event: "DevOpsDays Toronto"
-    location: "Toronto, Canada"
-    video: "https://youtu.be/IEQUfo0eUiI?t=241"
-    slides: "https://speakerdeck.com/amaltson/chef-test-kitchen-docker-ci-dot-dot-dot-oh-my"
+events: [DevOpsDays Toronto]
+recordings:
+  - label: DevOpsDays Toronto
+    url: https://youtu.be/IEQUfo0eUiI?t=241
+slides:
+  - label: Speaker Deck
+    url: https://speakerdeck.com/amaltson/chef-test-kitchen-docker-ci-dot-dot-dot-oh-my
 ---
 
 Test Driven Development is a popular concept in Software Development, leading to higher quality code that's easier to maintain. Automated testing is normally a foreign concept in the Operations world, but as you ssh into your servers to make that quick fix or run your updated script (fingers crossed), you might be wondering if there's a better way. A way that gives you the confidence in your script and lets you test those scripts in isolation. Well I have good news for you, there is a better way! Test Driven Infrastructure (TDI) is now possible. I know, it sounds crazy.

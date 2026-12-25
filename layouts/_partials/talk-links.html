@@ -1,6 +1,8 @@
-{{ if or .video .slides }}
-  <ul class="links">
-    {{ with .video }}<li><a href="{{ . }}">Watch recording</a></li>{{ end }}
-    {{ with .slides }}<li><a href="{{ . }}">View slides</a></li>{{ end }}
-  </ul>
+{{ with .links }}
+  <section class="archive-group" aria-labelledby="{{ $.id }}">
+    <h2 id="{{ $.id }}">{{ $.title }}</h2>
+    <ul class="links">
+      {{ range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+    </ul>
+  </section>
 {{ end }}
