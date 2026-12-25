@@ -1,0 +1,63 @@
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('../fonts/source-serif-4.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('../fonts/inter.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root[data-fonts='classic'] {
+  --display: 'Source Serif 4', Georgia, serif;
+  --body: Inter, system-ui, sans-serif;
+}
+
+:root[data-fonts='system'] {
+  --display: ui-serif, Georgia, serif;
+  --body: system-ui, sans-serif;
+}
+
+:root[data-palette='slate'] {
+  --surface: light-dark(#f5f7fa, #161d29);
+  --ink: light-dark(#1c2938, #e8eef7);
+  --muted: light-dark(#4c5d71, #aebbd0);
+  --accent: light-dark(#294ea0, #adc4ff);
+  --rule: light-dark(#d6dfea, #38475d);
+  --wash: light-dark(#e3ebfc, #273a63);
+}
+
+:root[data-palette='clay'] {
+  --surface: light-dark(#fcf5eb, #231b18);
+  --ink: light-dark(#342318, #f2e5dc);
+  --muted: light-dark(#685345, #c2aea0);
+  --accent: light-dark(#983a23, #f3aa90);
+  --rule: light-dark(#e7d7c9, #514139);
+  --wash: light-dark(#f5dfd3, #4a2c24);
+}
+
+:root[data-scheme='light'] { color-scheme: light; }
+:root[data-scheme='dark'] { color-scheme: dark; }
+
+.design-picker { margin-top: .65rem; font-size: .875rem; }
+.design-picker summary { width: fit-content; margin-inline-start: auto; cursor: pointer; color: var(--accent); }
+.design-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-top: .5rem;
+  padding: 1rem;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+}
+.design-controls > div { display: grid; gap: .25rem; min-width: 0; }
+.design-controls select { max-width: 100%; padding: .3rem; font: inherit; }
+
+@media print {
+  :root[data-scheme] { color-scheme: light; }
+}

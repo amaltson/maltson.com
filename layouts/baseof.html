@@ -11,6 +11,10 @@
   {{ with resources.Get "css/site.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
+  {{ if hugo.IsServer }}
+    {{ with resources.Get "css/preview.css" }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+    {{ with resources.Get "js/preview.js" }}<script src="{{ .RelPermalink }}"></script>{{ end }}
+  {{ end }}
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:url" content="{{ .Permalink }}">
@@ -34,6 +38,9 @@
       {{ end }}
     </nav>
   </header>
+  {{ if hugo.IsServer }}
+    <div class="wrap">{{ partial "design-picker.html" . }}</div>
+  {{ end }}
   <main id="main" class="wrap" tabindex="-1">{{ block "main" . }}{{ end }}</main>
   <footer class="site-footer wrap">
     <span>{{ site.Title }} · Toronto, Canada</span>

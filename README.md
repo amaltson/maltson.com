@@ -9,13 +9,22 @@ mise install
 mise exec -- hugo server
 ```
 
-Open <http://localhost:1313/>. To check the production build locally:
+Open <http://localhost:1313/> and expand **Preview design** beneath the navigation. Fonts, palette and appearance can be changed independently. Choices are saved in this browser, not committed to the site. The picker is only included when running `hugo server`.
+
+To check the production build locally:
 
 ```sh
 mise exec -- hugo --minify --panicOnWarning
 ```
 
 The generated `public/` directory isn’t tracked. The redesign branch does not deploy anywhere.
+
+## Roadmap
+
+1. Professional profile and speaking archive, including a design preview.
+2. Writing templates and RSS, if and when there’s something to publish.
+3. Pick a host, verify existing URLs and plan the domain cutover.
+4. Revisit syndication once there’s enough publishing to justify it. Keep social distribution separate from the site build.
 
 ## Content
 
