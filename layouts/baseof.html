@@ -8,6 +8,9 @@
   {{ $description := .Description | default .Summary | plainify }}
   <title>{{ $title }}</title>
   <link rel="canonical" href="{{ .Permalink }}">
+  {{ with resources.Get "css/site.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:url" content="{{ .Permalink }}">
