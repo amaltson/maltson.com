@@ -1,4 +1,4 @@
 ---
 title: Hi, I’m Arthur.
 ---
-I’m a software engineer in Toronto. I work on the tools and infrastructure that help developers ship software.
+I’m an Executive Distinguished Engineer (VP) in Toronto, focused on developer experience. I build tools and improve workflows so developers can spend less time working around systems and more time building software.
