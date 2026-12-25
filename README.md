@@ -15,13 +15,19 @@ The site uses Source Serif 4 and Inter with the cool slate and blue palette in d
 
 Only the test task needs Node and Playwright; mise resolves Node 24 on demand, and the test task installs the locked test dependencies and Chromium. The suite builds into a temporary directory and uses a local preview server, with YouTube requests mocked so tests don’t depend on third-party playback. On Linux, Playwright may also require system packages; see its [browser setup instructions](https://playwright.dev/docs/browsers#install-system-dependencies).
 
-The generated `public/` directory isn’t tracked. The redesign branch does not deploy anywhere.
+The generated `public/` directory isn’t tracked.
+
+## Deployment
+
+[The Pages workflow](.github/workflows/pages.yml) runs the tests and builds the site on pull requests. Successful builds from `main` publish `public/` to GitHub Pages. You can also run the workflow manually against `main` from the Actions tab.
+
+In **Settings → Pages**, set **Source** to **GitHub Actions**, keep the custom domain set to `maltson.com`, and leave **Enforce HTTPS** enabled. The existing DNS records stay at Hover; switching the build source does not change where the domain points. After a cutover, verify the homepage, `/speaking/`, and a talk page on `https://maltson.com/`.
 
 ## Roadmap
 
 1. Professional profile and speaking archive, including a design preview.
 2. Writing templates and RSS, if and when there’s something to publish.
-3. Pick a host, verify existing URLs and plan the domain cutover.
+3. Publish the Hugo build on GitHub Pages and verify the domain cutover.
 4. Revisit syndication once there’s enough publishing to justify it. Keep social distribution separate from the site build.
 
 ## Content
