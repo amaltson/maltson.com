@@ -1,12 +1,12 @@
 {
   "order": [
     "built-with-why-developer-experience-matters",
-    "chef-test-kitchen",
-    "containerized-workstations",
-    "deep-work",
     "from-commit-to-production-and-beyond-the-continuous-delivery-pipeline",
+    "chef-test-kitchen",
     "ci-cd-framework-innersource-story",
+    "deep-work",
+    "test-driven-infrastructure",
     "our-on-call-journey-from-nothing-to-full-ownership",
-    "test-driven-infrastructure"
+    "containerized-workstations"
   ]
 }
