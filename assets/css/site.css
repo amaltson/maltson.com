@@ -29,6 +29,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
+  isolation: isolate;
   margin: 0;
   background: var(--surface);
   color: var(--ink);
@@ -83,28 +84,35 @@ p { margin-block: .75em 1em; }
   text-transform: uppercase;
 }
 
-.intro {
-  --hero-surface: light-dark(#edf2fd, #091322);
-  --hero-shade: light-dark(rgb(237 242 253 / .93), rgb(9 19 34 / .94));
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  display: grid;
-  align-items: center;
-  min-height: 34rem;
-  padding: clamp(1.125rem, 5vw, 3rem);
-  border: 1px solid var(--rule);
-  border-radius: .65rem;
-  background: var(--hero-surface);
+.site-backdrop {
+  --canvas: light-dark(#edf2fd, #091322);
+  --canvas-shade: light-dark(rgb(237 242 253 / .94), rgb(9 19 34 / .94));
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--canvas);
 }
 
-.intro-art, .intro::after { position: absolute; inset: 0; pointer-events: none; }
-.intro-art { z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
-.intro::after {
-  content: '';
-  z-index: -1;
-  background: linear-gradient(90deg, var(--hero-surface) 4%, var(--hero-shade) 29%, transparent 80%);
+.site-backdrop img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 84rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: .28;
 }
+.site-backdrop--home img { opacity: .95; }
+.site-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--canvas) 2%, var(--canvas-shade) 38%, transparent 93%);
+}
+
+.intro { min-height: clamp(24rem, 57svh, 35rem); padding-top: clamp(.4rem, 3vw, 2rem); }
 
 .intro h1 {
   max-width: 14ch;
@@ -130,9 +138,8 @@ p { margin-block: .75em 1em; }
 .intro-cta:hover { text-decoration: underline; }
 
 @media (max-width: 39.99rem) {
-  .intro { align-items: start; min-height: 32rem; padding-top: 1.75rem; }
-  .intro::after {
-    background: linear-gradient(160deg, var(--hero-surface) 12%, var(--hero-shade) 44%, transparent 85%);
+  .site-backdrop::after {
+    background: linear-gradient(157deg, var(--canvas) 10%, var(--canvas-shade) 37%, transparent 88%);
   }
 }
 
@@ -195,8 +202,8 @@ a:hover { text-decoration-thickness: .14em; }
 
 @media print {
   :root { color-scheme: light; }
-  .site-header nav, .site-footer, .skip, .design-picker, .intro-art, .intro::after { display: none; }
-  .intro { min-height: auto; background: none; }
+  .site-header nav, .site-footer, .skip, .design-picker, .site-backdrop { display: none; }
+  .intro { min-height: auto; }
   .wrap { width: 100%; }
   main { padding-top: 1rem; }
   .talk { break-inside: avoid; }

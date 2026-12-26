@@ -54,15 +54,27 @@ test('the homepage hero leads to a lightweight list of selected talks', async ({
   await page.setViewportSize(narrow);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Executive Distinguished Engineer (VP)');
-  const artwork = page.locator('.intro-art');
-  await expect(artwork).toHaveAttribute('src', /hero-ribbon.*\.svg$/);
-  await expect.poll(() => artwork.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await page.getByRole('link', { name: 'Selected talks' }).click();
   await expect(page).toHaveURL(/#selected-talks$/);
   const featured = page.getByRole('region', { name: 'Selected talks' });
   await expect(featured.getByRole('link', { name: /^Built With/ })).toBeVisible();
   await expect(page.locator('.video-preview, iframe')).toHaveCount(0);
   await checkNoOverflow(page);
+});
+
+test('the ribbon is a shared edge-to-edge backdrop, not a box around the intro', async ({ page }) => {
+  await mockYouTube(page);
+  for (const viewport of [narrow, { width: 1200, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    for (const path of ['/', '/speaking/', '/about/']) {
+      await page.goto(path);
+      const backdrop = page.locator('body > .site-backdrop');
+      const artwork = backdrop.locator('img');
+      await expect(artwork).toHaveAttribute('src', /hero-ribbon.*\.svg$/);
+      await expect.poll(() => artwork.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+      expect(await backdrop.boundingBox()).toEqual({ x: 0, y: 0, ...viewport });
+    }
+  }
 });
 
 test('the mobile archive links to recordings and detail pages load players on demand', async ({ page }) => {
