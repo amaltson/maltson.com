@@ -4,6 +4,7 @@
   <section class="intro" aria-labelledby="intro-heading">
     <p class="eyebrow">Developer experience</p>
     <h1 id="intro-heading">{{ .Title }}</h1>
+    {{ with .Params.role }}<p class="intro-role">{{ . }}</p>{{ end }}
     {{ with .Params.location }}<p class="intro-location">{{ . }}</p>{{ end }}
     <div class="lead">{{ .Content }}</div>
     {{ if $featured }}

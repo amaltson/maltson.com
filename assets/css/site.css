@@ -39,9 +39,11 @@ body {
 ::selection { background: var(--wash); color: var(--ink); }
 
 .wrap {
-  width: min(100% - 2 * var(--gutter), 48rem);
+  width: min(100% - 2 * var(--gutter), var(--frame, 48rem));
   margin-inline: auto;
 }
+
+.site-home { --frame: clamp(48rem, 77vw, 68rem); }
 
 .site-header, .site-footer, nav, .links {
   display: flex;
@@ -104,7 +106,7 @@ p { margin-block: .75em 1em; }
   object-position: right center;
   opacity: .28;
 }
-.site-backdrop--home img { opacity: .95; }
+.site-backdrop--home img { width: min(100%, 94rem); opacity: .95; }
 .site-backdrop::after {
   content: '';
   position: absolute;
@@ -114,13 +116,15 @@ p { margin-block: .75em 1em; }
 
 .intro { min-height: clamp(24rem, 57svh, 35rem); padding-top: clamp(.4rem, 3vw, 2rem); }
 
-.intro h1 {
-  max-width: 14ch;
-  font-family: var(--body);
-  font-size: clamp(1.9rem, 6.2vw, 3.75rem);
-  text-wrap: wrap;
+.intro h1 { max-width: 16ch; font-size: clamp(2.55rem, 6.6vw, 5.5rem); text-wrap: wrap; }
+.intro-role {
+  max-width: 38ch;
+  margin: .6rem 0 0;
+  font-size: clamp(1.12rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
 }
-.intro-location { margin: .65rem 0 0; color: var(--accent); font-size: .95rem; }
+.intro-location { margin: .45rem 0 0; color: var(--accent); font-size: .95rem; }
 .intro .lead { max-width: 35ch; color: var(--ink); }
 .intro .links { margin: 1.1rem 0 0; }
 .intro-cta {
@@ -158,6 +162,7 @@ a:hover { text-decoration-thickness: .14em; }
 .skip:not(:focus) { clip-path: inset(50%); }
 
 .selected, .archive-group, .talks.archive-group { margin-top: clamp(2.5rem, 7vw, 4rem); }
+.selected { max-width: 48rem; }
 .talks, .links { list-style: none; padding: 0; }
 .talks { margin: .8rem 0 1rem; border-top: 1px solid var(--rule); }
 .talk { padding-block: 1.05rem; border-bottom: 1px solid var(--rule); }

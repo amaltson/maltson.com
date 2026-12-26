@@ -53,12 +53,34 @@ test('design choices fit a narrow screen and carry across pages', async ({ page 
 test('the homepage hero leads to a lightweight list of selected talks', async ({ page }) => {
   await page.setViewportSize(narrow);
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Executive Distinguished Engineer (VP)');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hi, I’m Arthur.');
   await page.getByRole('link', { name: 'Selected talks' }).click();
   await expect(page).toHaveURL(/#selected-talks$/);
   const featured = page.getByRole('region', { name: 'Selected talks' });
   await expect(featured.getByRole('link', { name: /^Built With/ })).toBeVisible();
   await expect(page.locator('.video-preview, iframe')).toHaveCount(0);
+  await checkNoOverflow(page);
+});
+
+test('the intro keeps the role secondary and gives the greeting room on larger screens', async ({ page }) => {
+  const heading = page.getByRole('heading', { name: 'Hi, I’m Arthur.' });
+  const role = page.getByText('Executive Distinguished Engineer (VP)', { exact: true });
+  await page.setViewportSize(narrow);
+  await page.goto('/');
+  const fontSize = locator => locator.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+  const mobileSize = await fontSize(heading);
+  expect(await fontSize(role)).toBeLessThan(mobileSize);
+  await checkNoOverflow(page);
+
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  const desktopSize = await fontSize(heading);
+  expect(desktopSize).toBeGreaterThan(mobileSize * 1.5);
+  expect(await fontSize(role)).toBeLessThan(desktopSize);
+  const headingBox = await heading.boundingBox();
+  const roleBox = await role.boundingBox();
+  expect(roleBox.y).toBeGreaterThanOrEqual(headingBox.y + headingBox.height);
+  expect((await page.locator('main').boundingBox()).width).toBeGreaterThan(900);
+  await expect(page.getByRole('link', { name: 'Selected talks' })).toBeInViewport();
   await checkNoOverflow(page);
 });
 
@@ -135,7 +157,7 @@ test.describe('without JavaScript', () => {
     await page.goto('/');
     await expect(page.getByText('Preview design', { exact: true })).toBeHidden();
     await expect(page.getByRole('heading', { name: 'Selected talks' })).toHaveCSS('font-family', /Source Serif 4/);
-    await expect(page.locator('h1')).toHaveCSS('font-family', /^Inter,/);
+    await expect(page.locator('h1')).toHaveCSS('font-family', /Source Serif 4/);
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(22, 29, 41)');
     await expect(page.locator('.intro-location')).toHaveCSS('color', 'rgb(173, 196, 255)');
     await page.goto('/speaking/');

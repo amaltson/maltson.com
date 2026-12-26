@@ -24,7 +24,7 @@
     <meta property="og:description" content="{{ . }}">
   {{ end }}
 </head>
-<body>
+<body{{ if .IsHome }} class="site-home"{{ end }}>
   {{ with resources.Get "images/hero-ribbon.svg" | fingerprint }}
     <div class="site-backdrop{{ if $.IsHome }} site-backdrop--home{{ end }}" aria-hidden="true">
       <img src="{{ .RelPermalink }}" width="960" height="780" alt="">
