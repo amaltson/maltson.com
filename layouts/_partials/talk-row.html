@@ -7,7 +7,10 @@
     {{ end }}
     {{ with .page.Params.events }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
   </div>
-  {{ with .page.Params.recordings }}
-    {{ partial "youtube-preview.html" (dict "title" $.page.Title "recording" (index . 0)) }}
+  {{ if not .featured }}
+    {{ with .page.Params.recordings }}
+      <a class="talk-watch" href="{{ $.page.RelPermalink }}#recordings" aria-label="Watch recording: {{ $.page.Title }}">Watch recording <span aria-hidden="true">→</span></a>
+      {{ partial "youtube-preview.html" (dict "title" $.page.Title "recording" (index . 0)) }}
+    {{ end }}
   {{ end }}
 </li>

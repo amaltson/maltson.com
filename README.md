@@ -20,7 +20,7 @@ Only the test task needs Node and Playwright. It installs the locked test depend
 - Edit `content/_index.md` for the homepage introduction and `content/about.md` for the bio.
 - Add one Markdown file per talk in `content/speaking/`. Put the abstract in the body and a short sharing description in `description`. List conferences under `events` and use labelled URLs in `recordings` and `slides`.
 - Reorder the Speaking page in `data/speaking.json` using filenames without `.md`. Unlisted talks appear alphabetically at the end. The homepage has its own selection: set `featured: true` and use `weight` to control the order.
-- The homepage and archive preview the first recording when it’s on YouTube. Talk pages preview every YouTube recording, and the original links still work without JavaScript.
+- The speaking archive shows YouTube previews on wider screens and compact recording links on phones. Talk pages preview every YouTube recording, and the original links still work without JavaScript.
 
 ## Deployment
 

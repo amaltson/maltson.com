@@ -29,6 +29,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
+  isolation: isolate;
   margin: 0;
   background: var(--surface);
   color: var(--ink);
@@ -38,9 +39,11 @@ body {
 ::selection { background: var(--wash); color: var(--ink); }
 
 .wrap {
-  width: min(100% - 2 * var(--gutter), 48rem);
+  width: min(100% - 2 * var(--gutter), var(--frame, 48rem));
   margin-inline: auto;
 }
+
+.site-home { --frame: clamp(48rem, 77vw, 68rem); }
 
 .site-header, .site-footer, nav, .links {
   display: flex;
@@ -83,19 +86,70 @@ p { margin-block: .75em 1em; }
   text-transform: uppercase;
 }
 
-.hello {
-  display: inline-block;
-  margin-inline-start: .4em;
-  color: var(--accent);
-  font: .32em/1 system-ui, sans-serif;
-  vertical-align: .65em;
+.site-backdrop {
+  --canvas: light-dark(#edf2fd, #091322);
+  --canvas-shade: light-dark(rgb(237 242 253 / .94), rgb(9 19 34 / .94));
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--canvas);
+}
+
+.site-backdrop img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 84rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: .28;
+}
+.site-backdrop--home img { width: min(100%, 94rem); opacity: .95; }
+.site-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--canvas) 2%, var(--canvas-shade) 38%, transparent 93%);
+}
+
+.intro { min-height: clamp(24rem, 57svh, 35rem); padding-top: clamp(.4rem, 3vw, 2rem); }
+
+.intro h1 { max-width: 16ch; font-size: clamp(2.55rem, 6.6vw, 5.5rem); text-wrap: wrap; }
+.intro-role {
+  max-width: 38ch;
+  margin: .6rem 0 0;
+  font-size: clamp(1.12rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.intro-location { margin: .45rem 0 0; color: var(--accent); font-size: .95rem; }
+.intro .lead { max-width: 35ch; color: var(--ink); }
+.intro .links { margin: 1.1rem 0 0; }
+.intro-cta {
+  display: inline-flex;
+  gap: .55em;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .52rem .95rem;
+  border-radius: .35rem;
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+  text-decoration: none;
+}
+.intro-cta:hover { text-decoration: underline; }
+
+@media (max-width: 39.99rem) {
+  .site-backdrop::after {
+    background: linear-gradient(157deg, var(--canvas) 10%, var(--canvas-shade) 37%, transparent 88%);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hello { transition: transform 300ms cubic-bezier(.2, .7, .3, 1.4); }
-  h1:hover .hello { transform: rotate(45deg) scale(1.16); }
-  .more span { display: inline-block; transition: transform 160ms ease; }
-  .more:is(:hover, :focus-visible) span { transform: translateX(.18em); }
+  .more span, .intro-cta span { display: inline-block; transition: transform 160ms ease; }
+  .more:is(:hover, :focus-visible) span, .intro-cta:is(:hover, :focus-visible) span { transform: translateX(.18em); }
 }
 
 a { color: var(--accent); text-decoration-thickness: .07em; text-underline-offset: .18em; }
@@ -108,6 +162,7 @@ a:hover { text-decoration-thickness: .14em; }
 .skip:not(:focus) { clip-path: inset(50%); }
 
 .selected, .archive-group, .talks.archive-group { margin-top: clamp(2.5rem, 7vw, 4rem); }
+.selected { max-width: 48rem; }
 .talks, .links { list-style: none; padding: 0; }
 .talks { margin: .8rem 0 1rem; border-top: 1px solid var(--rule); }
 .talk { padding-block: 1.05rem; border-bottom: 1px solid var(--rule); }
@@ -142,12 +197,18 @@ a:hover { text-decoration-thickness: .14em; }
 }
 .video-play:is(:hover, :focus-visible) .video-play-icon { background: #b50000; }
 
-.talk > .video-preview { max-width: 34rem; margin-block: .85rem 0; }
+.talk-watch { display: inline-block; margin-top: .5rem; font-size: .9rem; }
+.talk > .video-preview { display: none; max-width: 34rem; margin-block: .85rem 0; }
+@media (min-width: 40rem) {
+  .talk > .video-preview { display: block; }
+  .talk:has(> .video-preview) .talk-watch { display: none; }
+}
 .recordings { display: grid; gap: 1.25rem; padding: 0; list-style: none; }
 
 @media print {
   :root { color-scheme: light; }
-  .site-header nav, .site-footer, .skip, .design-picker { display: none; }
+  .site-header nav, .site-footer, .skip, .design-picker, .site-backdrop { display: none; }
+  .intro { min-height: auto; }
   .wrap { width: 100%; }
   main { padding-top: 1rem; }
   .talk { break-inside: avoid; }

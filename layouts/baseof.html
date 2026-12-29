@@ -24,7 +24,12 @@
     <meta property="og:description" content="{{ . }}">
   {{ end }}
 </head>
-<body>
+<body{{ if .IsHome }} class="site-home"{{ end }}>
+  {{ with resources.Get "images/ribbon.svg" | fingerprint }}
+    <div class="site-backdrop{{ if $.IsHome }} site-backdrop--home{{ end }}" aria-hidden="true">
+      <img src="{{ .RelPermalink }}" width="960" height="780" alt="">
+    </div>
+  {{ end }}
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
@@ -46,7 +51,7 @@
     <span>{{ site.Title }} · Toronto, Canada</span>
     <a href="mailto:arthur@maltson.com">Get in touch</a>
   </footer>
-  {{ if or .IsHome (eq .Section "speaking") }}
+  {{ if eq .Section "speaking" }}
     {{ with resources.Get "js/video-preview.js" | minify | fingerprint }}
       <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
     {{ end }}

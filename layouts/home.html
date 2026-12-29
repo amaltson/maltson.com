@@ -1,26 +1,30 @@
 {{ define "main" }}
-  <section class="intro">
-    <p class="eyebrow">Software engineering · Developer experience</p>
-    <h1>{{ .Title }}<span class="hello" aria-hidden="true">✦</span></h1>
+  {{ $speaking := site.GetPage "/speaking" }}
+  {{ $featured := where $speaking.RegularPages "Params.featured" true }}
+  <section class="intro" aria-labelledby="intro-heading">
+    <p class="eyebrow">Developer experience</p>
+    <h1 id="intro-heading">{{ .Title }}</h1>
+    {{ with .Params.role }}<p class="intro-role">{{ . }}</p>{{ end }}
+    {{ with .Params.location }}<p class="intro-location">{{ . }}</p>{{ end }}
     <div class="lead">{{ .Content }}</div>
+    {{ if $featured }}
+      <a class="intro-cta" href="#selected-talks">Selected talks <span aria-hidden="true">→</span></a>
+    {{ end }}
     <ul class="links" aria-label="Find me online">
       <li><a href="https://linkedin.com/in/amaltson">LinkedIn</a></li>
       <li><a href="https://github.com/amaltson">GitHub</a></li>
       <li><a href="mailto:arthur@maltson.com">Email</a></li>
     </ul>
   </section>
-  {{ with site.GetPage "/speaking" }}
-    {{ $featured := where .RegularPages "Params.featured" true }}
-    {{ if $featured }}
-      <section class="selected" aria-labelledby="selected-heading">
-        <h2 id="selected-heading">Selected talks</h2>
-        <ul class="talks">
-          {{ range sort $featured "Weight" }}
-            {{ partial "talk-row.html" (dict "page" . "featured" true) }}
-          {{ end }}
-        </ul>
-        <a class="more" href="{{ .RelPermalink }}">All talks <span aria-hidden="true">→</span></a>
-      </section>
-    {{ end }}
+  {{ if $featured }}
+    <section class="selected" id="selected-talks" aria-labelledby="selected-heading" tabindex="-1">
+      <h2 id="selected-heading">Selected talks</h2>
+      <ul class="talks">
+        {{ range sort $featured "Weight" }}
+          {{ partial "talk-row.html" (dict "page" . "featured" true) }}
+        {{ end }}
+      </ul>
+      <a class="more" href="{{ $speaking.RelPermalink }}">All talks <span aria-hidden="true">→</span></a>
+    </section>
   {{ end }}
 {{ end }}
