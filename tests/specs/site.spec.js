@@ -50,7 +50,7 @@ test('design choices fit a narrow screen and carry across pages', async ({ page 
   await checkNoOverflow(page);
 });
 
-test('the homepage hero leads to a lightweight list of selected talks', async ({ page }) => {
+test('the homepage intro leads to a lightweight list of selected talks', async ({ page }) => {
   await page.setViewportSize(narrow);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hi, I’m Arthur.');
@@ -92,7 +92,7 @@ test('the ribbon is a shared edge-to-edge backdrop, not a box around the intro',
       await page.goto(path);
       const backdrop = page.locator('body > .site-backdrop');
       const artwork = backdrop.locator('img');
-      await expect(artwork).toHaveAttribute('src', /hero-ribbon.*\.svg$/);
+      await expect(artwork).toHaveAttribute('src', /\/ribbon\.[a-f0-9]+\.svg$/);
       await expect.poll(() => artwork.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
       expect(await backdrop.boundingBox()).toEqual({ x: 0, y: 0, ...viewport });
     }
